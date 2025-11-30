@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Podcast Generator • Frontend (Static)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div class="header">
+        <div class="logo">YP</div>
+        <div>
+          <h1 class="title">YouTube Podcast Generator</h1>
+          <div class="sub">Static HTML/CSS frontend (no backend) to collect a topic and show the expected result layout.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <form class="grid cols-2" onsubmit="return false;">
+          <div class="card">
+            <h3>Topic</h3>
+            <input class="input" type="text" name="topic" placeholder="e.g. Latest AI news" required>
+            <div class="small" style="margin-top:8px">This is the subject your podcast episode will cover.</div>
+          </div>
+          <div class="card">
+            <h3>Action</h3>
+            <p class="small">This static UI does not connect to Python directly. Use the CLI to run the pipeline.</p>
+            <button class="btn" disabled>Generate & Upload (disabled)</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section grid cols-2">
+        <div class="card">
+          <h3>How to run via CLI</h3>
+          <p class="small">Run the pipeline from your terminal, then come back and paste the YouTube link below.</p>
+          <pre class="code">python -m app.run_graph --topic "Your topic here"</pre>
+          <p class="small">Or run the full script:
+          <br><span class="badge">python -m app.main</span></p>
+        </div>
+        <div class="card">
+          <h3>Paste the YouTube Link</h3>
+          <input class="input" type="url" placeholder="https://www.youtube.com/watch?v=...">
+          <div class="small" style="margin-top:8px">After your CLI run finishes, paste the URL here for your reference.</div>
+        </div>
+      </div>
+
+      <div class="section grid cols-2">
+        <div class="card">
+          <h3>Status</h3>
+          <div class="badge warn">Waiting to run (static demo)</div>
+          <p class="small" style="margin-top:8px">This page is a pure HTML/CSS mock. It shows how the final app will look, without executing code in the browser.</p>
+        </div>
+        <div class="card">
+          <h3>What happens when you run</h3>
+          <ul class="small" style="margin:0 0 0 18px;">
+            <li>Generate podcast script from your topic</li>
+            <li>Convert script to speech (MP3)</li>
+            <li>Fetch a cover image</li>
+            <li>Render a video from audio + image</li>
+            <li>Upload video to YouTube</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">© 2025 YouTube Podcast • Static UI Preview</div>
+    </div>
+  </div>
+</body>
+</html>
